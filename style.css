@@ -221,7 +221,7 @@ body{
     align-items:center;
     background:
         linear-gradient(90deg,rgba(5,12,24,.85),rgba(5,12,24,.55),rgba(5,12,24,.20)),
-        url("image.png");
+        url("../image.png");
     background-size:cover;
     background-position:center;
     background-repeat:no-repeat;
