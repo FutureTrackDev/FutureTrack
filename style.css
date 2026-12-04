@@ -833,7 +833,7 @@ html[data-theme="purple"] #home {
             rgba(255,255,255,.85),
             rgba(255,255,255,.65)
         ),
-        url("../image.png");
+        url("./image.png");
     background-size: cover;
     background-position: center;
 }
