@@ -1,1392 +1,795 @@
-<!DOCTYPE html> 
-
-<html lang="en">  
-
-<head>  
-  
-  <meta charset="UTF-8">  
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">  <title>FutureTrack</title>  <style>  
-  
-  
-:root{  
-    --background:#0b0f19;  
-    --text:white;  
-    --secondary:#b8c2cc;  
-    --navbar:rgba(11,15,25,.8);  
-    --border:rgba(45,212,191,.2);  
-    --nav-text:#94a3b8;  
-}  
-  
-[data-theme="purple"]{
-    --background:#0d0b18;
-    --text:white;
-    --secondary:#c4b5d9;
-    --navbar:rgba(13,11,24,.85);
-    --border:rgba(168,85,247,.3);
-    --nav-text:#c4b5d9;
-}
-  
-  
-  
-*{  
-    margin:0;  
-    padding:0;  
-    box-sizing:border-box;  
-    font-family:Arial, Helvetica, sans-serif;  
-}  
-  
-html{  
-    scroll-behavior:smooth;  
-}  
-  
-body{  
-    background:var(--background);  
-    color:var(--text);  
-    transition:background .3s ease, color .3s ease;  
-}  
-  
-  
-  
-.future-navbar{  
-    position:fixed;  
-    top:0;  
-    left:0;  
-    width:100%;  
-    height:70px;  
-  
-    background:transparent;  
-    backdrop-filter:none;  
-  
-    border-bottom:1px solid transparent;  
-  
-    z-index:1000;  
-  
-    transition:  
-        background .3s ease,  
-        backdrop-filter .3s ease,  
-        border-color .3s ease;  
-}  
-  
-.future-navbar.show{  
-    background:var(--navbar);  
-    backdrop-filter:blur(12px);  
-    border-bottom:1px solid var(--border);  
-}  
-  
-.future-navbar.show{  
-    transform:translateY(0);  
-}  
-  
-.nav-container{  
-    max-width:1200px;  
-    height:100%;  
-  
-    margin:auto;  
-  
-    display:flex;  
-  
-    justify-content:space-between;  
-    align-items:center;  
-  
-    padding:0 25px;  
-}  
-  
-  .brand{
-    display:flex;
-    align-items:center;
-    gap:12px;
-}
-
-.school-logo{
-    width:42px;
-    height:42px;
-    object-fit:contain;
-}
-
-.future-logo{
-    font-size:24px;
-    font-weight:bold;
-    color:var(--text);
-    white-space:nowrap;
-}
-  
-.future-logo{  
-    font-size:24px;  
-    font-weight:bold;  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureTrack</title>
+    <link rel="stylesheet" href="styles/style.css?v=5">
     
-    color:var(--text);  
-  
-    white-space:nowrap;  
-}  
-  
-.glow-text{  
-    color:#2dd4df;  
-  
-    text-shadow:0 0 10px #2dd4df;  
-}  
-  
-  
-  
-.nav-links{  
-    display:flex;  
-  
-    gap:30px;  
-}  
-  
-.nav-item{  
-    color:var(--nav-text);  
-  
-    text-decoration:none;  
-  
-    position:relative;  
-  
-    transition:.3s;  
-}  
-  
-.nav-item.active{  
-    color:var(--text);  
-}  
-  
-  
-.nav-item::after{  
-  
-    content:"";  
-  
-    position:absolute;  
-  
-    left:0;  
-    bottom:-5px;  
-  
-    width:100%;  
-    height:2px;  
-  
-    background:#2dd4bf;  
-  
-    transform:scaleX(0);  
-  
-    transition:.3s;  
-}  
-  
-.nav-item.active::after{  
-    transform:scaleX(1);  
-}  
-  
-  
-  
-.theme-toggle{  
-  
-    background:none;  
-  
-    border:none;  
-  
-    color:var(--text);  
-  
-    font-size:20px;  
-  
-    cursor:pointer;  
-  
-    padding:5px;  
-  
-    transition:.3s;  
-}  
-  
-  
-  
-.mobile-theme{  
-    display:none;  
-}  
-  
-  
-.system-status{  
-  
-    display:flex;  
-  
-    align-items:center;  
-  
-    gap:8px;  
-  
-    color:#2dd4bf;  
-  
-    border:1px solid rgba(45,212,191,.3);  
-  
-    padding:7px 15px;  
-  
-    border-radius:20px;  
-  
-    font-size:12px;  
-}  
-  
-.pulse-dot{  
-  
-    width:8px;  
-    height:8px;  
-  
-    border-radius:50%;  
-  
-    background:#2dd4bf;  
-  
-    animation:pulse 1.5s infinite;  
-}  
-  
-@keyframes pulse{  
-  
-    0%{  
-        transform:scale(1);  
-        opacity:.5;  
-    }  
-  
-    50%{  
-        transform:scale(1.5);  
-        opacity:1;  
-    }  
-  
-    100%{  
-        transform:scale(1);  
-        opacity:.5;  
-    }  
-  
-}  
-  
-  
-.menu-toggle{  
-  
-    display:none;  
-  
-    width:30px;  
-    height:24px;  
-  
-    background:none;  
-  
-    border:none;  
-  
-    padding:0;  
-  
-    cursor:pointer;  
-  
-    flex-direction:column;  
-  
-    justify-content:space-between;  
-}  
-  
-.menu-toggle span{  
-  
-    display:block;  
-  
-    width:100%;  
-    height:3px;  
-  
-    background:#2dd4bf;  
-  
-    border-radius:5px;  
-  
-    transition:.3s;  
-}  
-  
-  
-  
-@media (max-width:768px){  
-  
-    .nav-container{  
-        padding:0 20px;  
-    }  
-  
-  
-    .menu-toggle{  
-        display:flex;  
-    }  
-  
-  
-    .system-status{  
-        display:none;  
-    }  
-  
-  
-  
-    .desktop-theme{  
-        display:none;  
-    }  
-  
-  
-  
-    .nav-links{  
-  
-        position:absolute;  
-  
-        top:70px;  
-        left:0;  
-  
-        width:100%;  
-  
-        background:var(--navbar);  
-  
-        backdrop-filter:blur(12px);  
-  
-        border-bottom:1px solid var(--border);  
-  
-        display:flex;  
-  
-        flex-direction:column;  
-  
-        align-items:flex-start;  
-  
-        gap:25px;  
-  
-        padding:25px 0 30px 40px;  
-  
-  
-      
-  
-        opacity:0;  
-  
-        visibility:hidden;  
-  
-        transform:translateY(-15px);  
-  
-        transition:  
-            opacity .25s ease,  
-            transform .25s ease,  
-            visibility .25s ease;  
-    }  
-  
-  
-  
-    .nav-links.active{  
-  
-        opacity:1;  
-  
-        visibility:visible;  
-  
-        transform:translateY(0);  
-    }  
-  
-  .future-navbar.menu-open {
-    background:var(--navbar);
-    backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--border);
-}
-   
-  
-    .nav-item{  
-        font-size:16px;  
-    }  
-  
-  
-  
-    .mobile-theme{  
-  
-        display:flex;  
-  
-        align-items:center;  
-  
-        gap:10px;  
-  
-        color:var(--nav-text);  
-  
-        font-size:16px;  
-  
-        cursor:pointer;  
-  
-        padding:0;  
-  
-        margin:0;  
-    }  
-  
-}  
-  
-  
-  
-.hero{  
-  
-    height:100vh;  
-  
-    display:flex;  
-  
-    justify-content:center;  
-  
-    align-items:center;  
-  
-    text-align:center;  
-  
-    flex-direction:column;  
-  
-    padding-top:70px;  
-}  
-  
-  
-  
-#home{  
-  
-    background-image:url("image.png");  
-  
-    background-size:cover;  
-  
-    background-position:center;  
-  
-    background-repeat:no-repeat;  
-}  
-  
-  
-  
-.hero h1{  
-  
-    font-size:50px;  
-  
-    margin-bottom:15px;  
-}  
-  
-  
-  
-  
-.hero p{  
-  
-    color:var(--secondary);  
-  
-    max-width:600px;  
-  
-    line-height:1.6;  
-  
-    transition:color .3s ease;  
-}  
-  
-  
-  
-  
-.btn{  
-  
-    margin-top:30px;  
-  
-    background:#2dd4bf;  
-  
-    color:#081018;  
-  
-    text-decoration:none;  
-  
-    padding:15px 35px;  
-  
-    border-radius:50px;  
-  
-    font-weight:bold;  
-  
-    transition:.3s;  
-}  
-  
-.btn:hover{  
-  
-    transform:translateY(-3px);  
-  
-    box-shadow:0 0 20px #2dd4bf;  
-}  
-  
-  
-.dashboard-section{
+</head>
+<body>
+
+<nav class="future-navbar">
+    <div class="nav-container">
+
+        <div class="brand">
+            <img src="school-logo.png" class="school-logo">
+            <div class="future-logo">
+                Future<span class="glow-text">Track</span>
+            </div>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#home" class="nav-item">Home</a>
+            <a href="#dashboard" class="nav-item">Dashboard</a>
+            <a href="#about" class="nav-item">About</a>
+            <a href="#features" class="nav-item">Features</a>
+            <a href="#contact" class="nav-item">Contact</a>
+
+            <button class="theme-toggle mobile-theme" id="mobileThemeToggle" aria-label="Toggle theme">
+                <span id="mobileThemeIcon">☀</span>
+                <span>Theme</span>
+            </button>
+        </div>
+
+        <button class="theme-toggle desktop-theme" id="desktopThemeToggle" aria-label="Toggle theme">
+            ☀
+        </button>
+
+        <div class="system-status">
+            <span class="pulse-dot"></span>
+            ONLINE
+        </div>
 
-    min-height:100vh;
-
-    padding:120px 25px 70px;
-
-    background:var(--background);
-
-}
-
-
-.dashboard-container{
-
-    max-width:1200px;
-
-    margin:auto;
-
-}
-
-
-.dashboard-header{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    gap:30px;
-
-    margin-bottom:40px;
-
-}
-
-
-.dashboard-label{
-
-    color:#2dd4bf;
-
-    font-size:12px;
-
-    font-weight:bold;
-
-    letter-spacing:2px;
-
-}
-
-
-.dashboard-header h1{
-
-    font-size:38px;
-
-    margin:8px 0 10px;
-
-}
-
-
-.dashboard-header p{
-
-    color:var(--secondary);
-
-    line-height:1.6;
-
-}
-
-
-.enrollment-status{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:12px;
-
-    padding:15px 20px;
-
-    border:1px solid var(--border);
-
-    border-radius:15px;
-
-    background:rgba(45,212,191,.05);
-
-    white-space:nowrap;
-
-}
-
-
-.enrollment-status small{
-
-    display:block;
-
-    color:var(--secondary);
-
-    font-size:11px;
-
-}
-
-
-.enrollment-status strong{
-
-    display:block;
-
-    color:#2dd4bf;
-
-    margin-top:3px;
-
-}
-
-
-.dashboard-grid{
-
-    display:grid;
-
-    grid-template-columns:repeat(2,1fr);
-
-    gap:20px;
-
-}
-
-
-.dashboard-card{
-
-    display:grid;
-
-    grid-template-columns:auto 1fr auto;
-
-    align-items:center;
-
-    gap:18px;
-
-    padding:25px;
-
-    border:1px solid var(--border);
-
-    border-radius:18px;
-
-    background:rgba(255,255,255,.03);
-
-    transition:.3s;
-
-}
-
-
-.dashboard-card:hover{
-
-    transform:translateY(-4px);
-
-    border-color:#2dd4bf;
-
-    box-shadow:0 0 20px rgba(45,212,191,.08);
-
-}
-
-
-.card-icon{
-
-    width:50px;
-
-    height:50px;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    border-radius:12px;
-
-    background:rgba(45,212,191,.1);
-
-    font-size:24px;
-
-}
-
-
-.dashboard-card h3{
-
-    margin-bottom:5px;
-
-}
-
-
-.dashboard-card p{
-
-    color:var(--secondary);
-
-    font-size:13px;
-
-    line-height:1.5;
-
-}
-
-
-.dashboard-card button{
-
-    border:none;
-
-    background:#2dd4bf;
-
-    color:#081018;
-
-    padding:10px 15px;
-
-    border-radius:20px;
-
-    font-weight:bold;
-
-    cursor:pointer;
-
-}
-
-
-.progress-card{
-
-    margin-top:25px;
-
-    padding:25px;
-
-    border:1px solid var(--border);
-
-    border-radius:18px;
-
-    background:rgba(255,255,255,.03);
-
-}
-
-
-.progress-header{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-}
-
-
-.progress-header p{
-
-    color:var(--secondary);
-
-    font-size:13px;
-
-    margin-top:5px;
-
-}
-
-
-.progress-header strong{
-
-    color:#2dd4bf;
-
-    font-size:24px;
-
-}
-
-
-.progress-bar{
-
-    height:8px;
-
-    margin:22px 0 15px;
-
-    border-radius:10px;
-
-    background:rgba(148,163,184,.2);
-
-    overflow:hidden;
-
-}
-
-
-.progress-fill{
-
-    width:0%;
-
-    height:100%;
-
-    background:#2dd4bf;
-
-    border-radius:10px;
-
-}
-
-
-.progress-steps{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    color:var(--secondary);
-
-    font-size:12px;
-
-}
-
-
-.progress-steps .completed,
-.progress-steps .active{
-
-    color:#2dd4bf;
-
-}
-
-
-.dashboard-bottom{
-
-    display:grid;
-
-    grid-template-columns:2fr 1fr;
-
-    gap:20px;
-
-    margin-top:25px;
-
-}
-
-
-.announcement-card,
-.quick-card{
-
-    padding:25px;
-
-    border:1px solid var(--border);
-
-    border-radius:18px;
-
-    background:rgba(255,255,255,.03);
-
-}
-
-
-.announcement-card p{
-
-    color:var(--secondary);
-
-    line-height:1.6;
-
-    margin-top:10px;
-
-}
-
-
-.quick-card{
-
-    display:flex;
-
-    flex-direction:column;
-
-    gap:12px;
-
-}
-
-
-.quick-card a{
-
-    color:#2dd4bf;
-
-    text-decoration:none;
-
-}
-
-
-@media (max-width:768px){
-
-    .dashboard-section{
-
-        padding:100px 20px 50px;
-
-    }
-
-
-    .dashboard-header{
-
-        flex-direction:column;
-
-        align-items:flex-start;
-
-    }
-
-
-    .dashboard-header h1{
-
-        font-size:30px;
-
-    }
-
-
-    .dashboard-grid{
-
-        grid-template-columns:1fr;
-
-    }
-
-
-    .dashboard-card{
-
-        grid-template-columns:auto 1fr;
-
-    }
-
-
-    .dashboard-card button{
-
-        grid-column:1 / -1;
-
-        width:100%;
-
-    }
-
-
-    .dashboard-bottom{
-
-        grid-template-columns:1fr;
-
-    }
-
-}
-
-
-@media (max-width:500px){
-
-    .progress-steps{
-
-        font-size:10px;
-
-    }
-
-}
-
-  
-@media (max-width:500px){  
-  
-    .hero h1{  
-        font-size:62px;  
-    }  
-  
-    .hero p{  
-        padding:0 25px;  
-        font-size:14px;  
-    }  
-  
-}  
-  
-</style>  </head> 
-
-<body>  
-    <nav class="future-navbar">  <div class="nav-container">  
-
-    
-
-    <div class="brand">
-    <img src="school-logo.png" class="school-logo">
-    
-    <div class="future-logo">
-        Future<span class="glow-text">Track</span>
     </div>
-</div>
+</nav>
 
+<section id="home" class="hero">
+    <div class="hero-content">
+        <div class="hero-label">
+            DAYAP NATIONAL INTEGRATED HIGH SCHOOL
+        </div>
 
+        <h1>
+            Your Journey to the
+            <span class="glow-text">Future</span>
+            Starts Here.
+        </h1>
 
-    <button  
-        class="menu-toggle"  
-        id="menuToggle"  
-        aria-label="Toggle navigation menu">  
+        <p>
+            Welcome to FutureTrack — your gateway to a
+            simpler enrollment experience and career
+            exploration. Take the first step toward
+            discovering your future.
+        </p>
 
-        <span></span>  
-        <span></span>  
-        <span></span>  
+        <div class="hero-buttons">
+            <a href="#dashboard" class="btn">Get Started →</a>
 
-    </button>  
+            <button class="hero-secondary" onclick="openCareerGuidance()">
+                Explore Careers
+            </button>
+        </div>
 
-
-
-    <div  
-        class="nav-links"  
-        id="navLinks">  
-
-
-        <a  
-            href="#home"  
-            class="nav-item">  
-
-            Home  
-
-        </a>  
-
-         <a
-                href="#dashboard"
-                class="nav-item">
-
-                Dashboard
-
-            </a>
-        
-
-        <a  
-            href="#about"  
-            class="nav-item">  
-
-            About  
-
-        </a>  
-
-
-        <a  
-            href="#features"  
-            class="nav-item">  
-
-            Features  
-
-        </a>  
-
-
-        <a  
-            href="#contact"  
-            class="nav-item">  
-
-            Contact  
-
-        </a>  
-
-
-    
-
-        <button  
-            class="theme-toggle mobile-theme"  
-            id="mobileThemeToggle"  
-            aria-label="Toggle theme">  
-
-            <span id="mobileThemeIcon">☀</span>  
-
-            <span>Theme</span>  
-
-        </button>  
-
-
-    </div>  
-
-
-
-
-    <button  
-        class="theme-toggle desktop-theme"  
-        id="desktopThemeToggle"  
-        aria-label="Toggle theme">  
-
-        ☀  
-
-    </button>  
-
-
-
-    <div class="system-status">  
-
-        <span class="pulse-dot"></span>  
-
-        ONLINE  
-
-    </div>  
-
-
-</div>
-
-</nav>  <section  
-    id="home"  
-    class="hero">  <h1>  
-
-    Future<span class="glow-text">Track</span>  
-
-</h1>  
-
-
-<p>  
-
-    A modern web-based enrollment system designed  
-    to provide a faster, smarter, and more convenient  
-    enrollment experience for incoming students.  
-
-</p>  
-
-
-<a  
-    href="#dashboard"  
-    class="btn"> Get Started  
-
-</a>
-
-    </section>
+        <div class="hero-caption">
+            ENROLLMENT MADE SIMPLE. FUTURES MADE POSSIBLE.
+        </div>
+    </div>
+</section>
 
 <section id="dashboard" class="dashboard-section">
-
     <div class="dashboard-container">
 
         <div class="dashboard-header">
-
             <div>
-                <div class="dashboard-label">
-                    STUDENT DASHBOARD
-                </div>
-
+                <div class="dashboard-label">STUDENT DASHBOARD</div>
                 <h1>Welcome to FutureTrack</h1>
-
-                <p>
-                    Manage your enrollment and track your progress.
-                </p>
+                <p>Manage your enrollment and track your progress.</p>
             </div>
 
             <div class="enrollment-status">
-
                 <span class="pulse-dot"></span>
-
                 <div>
                     <small>ENROLLMENT STATUS</small>
                     <strong>OPEN</strong>
                 </div>
-
             </div>
-
         </div>
 
-
-        <div class="dashboard-grid">
-
-            <div class="dashboard-card">
-
-                <div class="card-icon">📝</div>
-
-                <div>
-                    <h3>Enrollment</h3>
-
-                    <p>
-                        Start or continue your enrollment process.
-                    </p>
-                </div>
-
-                <button>Start</button>
-
-            </div>
-
+        <div class="dashboard-card">
+    <div class="card-icon">📝</div>
+    <div>
+        <h3>Enrollment</h3>
+        <p>Start or continue your enrollment process.</p>
+    </div>
+    <button type="button" onclick="openEnrollmentForm()">
+        Start
+    </button>
+</div>
 
             <div class="dashboard-card">
-
                 <div class="card-icon">🎯</div>
-
-                <div>
+        <div>
                     <h3>Career Guidance</h3>
-
-                    <p>
-                        Explore possible career paths and interests.
-                    </p>
+                    <p>Explore possible career paths and interests.</p>
                 </div>
-
-                <button>Explore</button>
-
+                <button onclick="openCareerGuidance()">Explore</button>
             </div>
 
-        </div>
-
-
-        <div class="progress-card">
-
+        <div class="progress-card" id="progress">
             <div class="progress-header">
-
                 <div>
                     <h3>Enrollment Progress</h3>
-
-                    <p>
-                        Track your enrollment process.
-                    </p>
+                    <p>Enter your personal reference code to check your enrollment status.</p>
                 </div>
-
-                <strong>0%</strong>
-
+                <strong id="progressPercent">--%</strong>
             </div>
 
+            <form class="tracking-form" id="trackingForm">
+                <input type="text" id="referenceInput" maxlength="40"
+                       placeholder="Enter your reference code" autocomplete="off" required>
+                <button type="submit" id="trackButton">Track Enrollment</button>
+            </form>
 
-            <div class="progress-bar">
+            <p class="tracking-message" id="trackingMessage" role="status" aria-live="polite">
+                Your progress will appear here after you enter your reference code.
+            </p>
 
-                <div class="progress-fill"></div>
-
+            <div id="trackingResult" hidden>
+                <div class="progress-bar" aria-label="Enrollment progress">
+                    <div class="progress-fill" id="progressFill" style="width:0%"></div>
+                </div>
+                <div class="progress-steps" id="progressSteps">
+                    <span data-step="Submitted">Submitted</span>
+                    <span data-step="Under Verification">Under Verification</span>
+                    <span data-step="Processing">Processing</span>
+                    <span data-step="Enrolled">Enrolled</span>
+                </div>
+                <p class="tracking-message" id="currentStatus"></p>
             </div>
+        </div>
+    </div>
+</section>
 
+<section id="careerGuidance" class="career-section">
+    <div class="dashboard-container">
 
-            <div class="progress-steps">
+        <button class="back-button" onclick="closeCareerGuidance()">
+            ← Back to Dashboard
+        </button>
 
-                <span>
-                    Registration
-                </span>
+        <div class="dashboard-label">FUTURETRACK CAREER GUIDE</div>
+        <h1>Discover Your Future</h1>
 
-                <span>
-                    Information
-                </span>
+        <p class="career-intro">
+            Explore different career paths and discover opportunities
+            that match your interests and strengths.
+        </p>
 
-                <span>
-                    Requirements
-                </span>
+        <div class="career-grid">
+            <button class="career-card" onclick="showCareerList('it')">
+                <div class="card-icon">💻</div>
+                <h3>Information Technology</h3>
+                <p>Explore computers, programming, software, and digital technology.</p>
+                <span>Explore Careers →</span>
+            </button>
 
-                <span>
-                    Completed
-                </span>
+            <button class="career-card" onclick="showCareerList('health')">
+                <div class="card-icon">🏥</div>
+                <h3>Health and Medicine</h3>
+                <p>Discover professions focused on healthcare and helping people.</p>
+                <span>Explore Careers →</span>
+            </button>
 
-            </div>
+            <button class="career-card" onclick="showCareerList('engineering')">
+                <div class="card-icon">🏗️</div>
+                <h3>Engineering</h3>
+                <p>Learn about designing, building, and solving problems.</p>
+                <span>Explore Careers →</span>
+            </button>
 
+            <button class="career-card" onclick="showCareerList('business')">
+                <div class="card-icon">📊</div>
+                <h3>Business</h3>
+                <p>Explore entrepreneurship, finance, marketing, and management.</p>
+                <span>Explore Careers →</span>
+            </button>
+
+            <button class="career-card" onclick="showCareerList('arts')">
+                <div class="card-icon">🎨</div>
+                <h3>Arts and Design</h3>
+                <p>Discover creative careers involving art, design, and media.</p>
+                <span>Explore Careers →</span>
+            </button>
+
+            <button class="career-card" onclick="showCareerList('education')">
+                <div class="card-icon">👨‍🏫</div>
+                <h3>Education</h3>
+                <p>Explore teaching, learning, and sharing knowledge.</p>
+                <span>Explore Careers →</span>
+            </button>
+        </div>
+
+        <div id="careerListView" class="career-list-view">
+            <button class="back-button" onclick="backToCategories()">
+                ← Back to Categories
+            </button>
+
+            <div class="dashboard-label">CAREER EXPLORATION</div>
+            <h1 id="careerCategoryTitle">Careers</h1>
+            <p id="careerCategoryDescription" class="career-intro"></p>
+            <div id="careerItems" class="career-items"></div>
         </div>
 
     </div>
-
 </section>
 
+<section id="about" class="content-section about-section">
+    <div class="section-container">
 
+        <div class="about-grid">
+            <div class="about-copy">
+                <span class="section-eyebrow">✦ ABOUT FUTURETRACK</span>
+
+                <h1 class="section-heading">
+                    A smarter start to
+                    <span class="glow-text">your future.</span>
+                </h1>
+
+                <p class="section-description">
+                    FutureTrack is a web-based enrollment
+                    and career guidance system developed
+                    for incoming Grade 7 students of
+                    Dayap National Integrated High School.
+                </p>
+
+                <p class="section-description">
+                    It aims to make the enrollment process
+                    more convenient while providing
+                    students with an opportunity to explore
+                    possible career paths and understand
+                    their interests.
+                </p>
+
+                <div class="about-highlight">
+                    Our goal is to bring enrollment services
+                    and career guidance together in one
+                    accessible and student-friendly platform.
+                </div>
+            </div>
+
+            <div class="about-visual">
+                <div class="about-visual-top">
+                    <span>THE FUTURETRACK SYSTEM</span>
+                    <span>01 / OVERVIEW</span>
+                </div>
+
+                <div class="about-main-icon">🎓</div>
+                <h3>More than just enrollment.</h3>
+
+                <p>
+                    A platform that helps students
+                    take their first steps toward
+                    their academic journey.
+                </p>
+
+                <div class="about-points">
+                    <div class="about-point"><span class="about-check">✓</span> Simplified enrollment process</div>
+                    <div class="about-point"><span class="about-check">✓</span> Organized student information</div>
+                    <div class="about-point"><span class="about-check">✓</span> Integrated career guidance</div>
+                    <div class="about-point"><span class="about-check">✓</span> Student-centered experience</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-process">
+            <div class="process-card">
+                <span>01 / ENROLL</span>
+                <h3>Begin your journey</h3>
+                <p>Provide the necessary information and enrollment requirements.</p>
+            </div>
+
+            <div class="process-card">
+                <span>02 / TRACK</span>
+                <h3>Stay informed</h3>
+                <p>Follow your enrollment progress through the system.</p>
+            </div>
+
+            <div class="process-card">
+                <span>03 / EXPLORE</span>
+                <h3>Discover your future</h3>
+                <p>Explore possible career paths through career guidance.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="features" class="content-section features-section">
+    <div class="section-container">
+
+        <div class="features-header">
+            <div>
+                <span class="section-eyebrow">✦ WHAT WE OFFER</span>
+                <h1 class="section-heading">
+                    Everything you need.<br>
+                    <span class="glow-text">One platform.</span>
+                </h1>
+            </div>
+
+            <p class="section-description">
+                FutureTrack brings enrollment and career
+                guidance together in one convenient
+                platform designed for incoming Grade 7 students.
+            </p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-number">01</span>
+                <div class="feature-icon">📝</div>
+                <h3>Online Enrollment</h3>
+                <p>Start your enrollment process through an accessible online platform without relying entirely on traditional procedures.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-number">02</span>
+                <div class="feature-icon">👤</div>
+                <h3>Student Information</h3>
+                <p>Provide and manage the necessary personal information required during the enrollment process.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-number">03</span>
+                <div class="feature-icon">📂</div>
+                <h3>Requirements Submission</h3>
+                <p>Submit the necessary enrollment requirements through the system for easier processing.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-number">04</span>
+                <div class="feature-icon">📊</div>
+                <h3>Enrollment Tracking</h3>
+                <p>Monitor your enrollment progress and stay informed about the different stages of your application.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-number">05</span>
+                <div class="feature-icon">🎯</div>
+                <h3>Career Guidance</h3>
+                <p>Discover possible career paths and explore interests that can help guide your future academic decisions.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-number">06</span>
+                <div class="feature-icon">💻</div>
+                <h3>Accessible Platform</h3>
+                <p>Access the system through different devices with a responsive interface designed for convenient navigation.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="contact" class="content-section contact-section">
+    <div class="section-container">
+
+        <div class="contact-heading">
+            <span class="section-eyebrow">✦ GET IN TOUCH</span>
+            <h1 class="section-heading">
+                Have a question?
+                <span class="glow-text">Let's talk.</span>
+            </h1>
+            <p class="section-description">
+                Need help with enrollment or FutureTrack?
+                Send us a message through our Facebook page.
+            </p>
+        </div>
+
+        <div class="contact-panel">
+            <div class="contact-panel-copy">
+                <span class="contact-kicker">FUTURETRACK / CONTACT</span>
+                <h2>We're here to help.</h2>
+                <p>
+                    Reach out to Dayap National Integrated High School
+                    for questions about enrollment, requirements, or the
+                    FutureTrack system.
+                </p>
+
+                <a
+                    class="contact-messenger-button"
+                    href="https://www.facebook.com/share/1FbX6kXZJP/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Message us on Facebook <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+            <div class="contact-panel-meta">
+                <div class="contact-meta-item">
+                    <span class="contact-meta-label">SCHOOL</span>
+                    <strong>Dayap National Integrated High School</strong>
+                </div>
+                <div class="contact-meta-item">
+                    <span class="contact-meta-label">PLATFORM</span>
+                    <strong>FutureTrack</strong>
+                </div>
+                <div class="contact-status">
+                    <span class="pulse-dot"></span>
+                    <span>CONTACT THROUGH FACEBOOK MESSENGER</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
     
-<section  
-    id="about"  
-    class="hero">  <h1>  
+<script src="config.js"></script>
+<script>
+const navbar = document.querySelector(".future-navbar");
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
 
-    About  
-
-</h1>  
-
-
-<p>  
-
-    This system is about enrollment system  
-
-</p>
-
-</section>  <section  
-    id="features"  
-    class="hero">  <h1>  
-
-    Features  
-
-</h1>  
-
-
-<p>  
-
-    ewan ko kung anong features nito
-
-</p>
-
-</section>  <section  
-    id="contact"  
-    class="hero">  <h1>  
-
-    Contact  
-
-</h1>  
-
-
-<p>  
-
-    wala ako  
-
-</p>
-
-</section>  <script>  
-  
-  
- const navbar = document.querySelector(".future-navbar");  
-const menuToggle =  
-    document.getElementById("menuToggle");  
-  
-const navLinks =  
-    document.getElementById("navLinks");  
-  
-  
 menuToggle.addEventListener("click", function(){
-
     navLinks.classList.toggle("active");
     navbar.classList.toggle("menu-open");
+});
+document.addEventListener("DOMContentLoaded", function () {
+    const progressFill = document.querySelector(".progress-fill");
 
-  
-});  
-  
-  
-  
-  
-const navItems =  
-    document.querySelectorAll(".nav-item");  
-  
-  
-navItems.forEach(function(item){  
-  
-    item.addEventListener("click", function(){  
-  
-        navLinks.classList.remove("active");  
-  
-    });  
-  
-});  
-  
-  
-  
-  
-const desktopThemeToggle =  
-    document.getElementById("desktopThemeToggle");  
-  
-const mobileThemeToggle =  
-    document.getElementById("mobileThemeToggle");  
-  
-const mobileThemeIcon =  
-    document.getElementById("mobileThemeIcon");  
-  
-  
-function toggleTheme(){  
-  
-    const currentTheme =  
-        document.documentElement.getAttribute("data-theme");  
-  
-  
-    if(currentTheme === "purple"){  
-  
-   
-  
-        document.documentElement.removeAttribute(  
-            "data-theme"  
-        );  
-  
-        desktopThemeToggle.textContent = "☀";  
-  
-        mobileThemeIcon.textContent = "☀";  
-  
-    }  
-  
-    else{  
-  
-          
-  
-        document.documentElement.setAttribute(  
-            "data-theme",  
-            "purple"  
-        );  
-  
-        desktopThemeToggle.textContent = "🌙";  
-  
-        mobileThemeIcon.textContent = "🌙";  
-  
-    }  
-  
-}  
-  
-  
-  
-  
-desktopThemeToggle.addEventListener(  
-    "click",  
-    toggleTheme  
-);  
-  
-  
-  
-  
-mobileThemeToggle.addEventListener(  
-    "click",  
-    toggleTheme  
-);  
-  
-  
-const sections = document.querySelectorAll("section");  
-const navLinksItems = document.querySelectorAll(".nav-item");  
-  
-window.addEventListener("scroll", function(){  
-  
-    let currentSection = "";  
-  
-    sections.forEach(function(section){  
-  
-        const sectionTop = section.offsetTop - 100;  
-        const sectionHeight = section.offsetHeight;  
-  
-        if(  
-            window.scrollY >= sectionTop &&  
-            window.scrollY < sectionTop + sectionHeight  
-        ){  
-            currentSection = section.getAttribute("id");  
-        }  
-  
-    });  
-  
-    navLinksItems.forEach(function(link){  
-  
-        link.classList.remove("active");  
-  
-        if(link.getAttribute("href") === "#" + currentSection){  
-            link.classList.add("active");  
-        }  
-  
-    });  
-  
-});  
-   
-  
-  
-window.addEventListener("scroll", function(){  
-  
-    if(window.scrollY > 50){  
-  
-        navbar.classList.add("show");  
-  
-    }else{  
-  
-        navbar.classList.remove("show");  
-  
-    }  
-  
-});  
-</script>  
+    if (progressFill) {
+        const targetProgress = progressFill.dataset.progress;
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                progressFill.style.width = targetProgress + "%";
+            });
+        });
+    }
+});
+    
+const navItems = document.querySelectorAll(".nav-item");
+const sections = document.querySelectorAll("section[id]");
+const navLinksItems = document.querySelectorAll(".nav-item");
+
+navItems.forEach(function(item) {
+    item.addEventListener("click", function() {
+        navLinks.classList.remove("active");
+        navbar.classList.remove("menu-open");
+    });
+});
+
+const desktopThemeToggle = document.getElementById("desktopThemeToggle");
+const mobileThemeToggle = document.getElementById("mobileThemeToggle");
+const mobileThemeIcon = document.getElementById("mobileThemeIcon");
+
+function toggleTheme(){
+    const currentTheme = document.documentElement.getAttribute("data-theme");
+
+    if(currentTheme === "purple"){
+        document.documentElement.removeAttribute("data-theme");
+        desktopThemeToggle.textContent = "☀";
+        mobileThemeIcon.textContent = "☀";
+    } else {
+        document.documentElement.setAttribute("data-theme", "purple");
+        desktopThemeToggle.textContent = "🌙";
+        mobileThemeIcon.textContent = "🌙";
+    }
+}
+
+desktopThemeToggle.addEventListener("click", toggleTheme);
+mobileThemeToggle.addEventListener("click", toggleTheme);
+
+window.addEventListener("scroll", function(){
+    let currentSection = "";
+
+    sections.forEach(function(section){
+        const sectionTop = section.offsetTop - 100;
+        const sectionHeight = section.offsetHeight;
+
+        if(window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight){
+            currentSection = section.getAttribute("id");
+        }
+    });
+
+    navLinksItems.forEach(function(link){
+        link.classList.remove("active");
+
+        if(link.getAttribute("href") === "#" + currentSection){
+            link.classList.add("active");
+        }
+    });
+});
+
+window.addEventListener("scroll", function(){
+    if(window.scrollY > 50){
+        navbar.classList.add("show");
+    } else {
+        navbar.classList.remove("show");
+    }
+});
+
+/* CONTACT FORM: opens the visitor's email app; configure CONTACT_EMAIL in config.js. */
+const contactForm = document.getElementById("contactForm");
+if (contactForm) {
+    contactForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const status = document.getElementById("formStatus");
+        const recipient = window.FUTURETRACK_CONFIG?.contactEmail || "";
+        if (!recipient || recipient.includes("PASTE_")) {
+            status.textContent = "The school contact email has not been configured yet.";
+            return;
+        }
+        const subject = document.getElementById("contactSubject").value.trim();
+        const body = [
+            "Name: " + document.getElementById("contactName").value.trim(),
+            "Email: " + document.getElementById("contactEmail").value.trim(),
+            "", document.getElementById("contactMessage").value.trim()
+        ].join("\n");
+        window.location.href = "mailto:" + encodeURIComponent(recipient) +
+            "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        status.textContent = "Your email app should open with your message ready to send.";
+    });
+}
+
+/* GOOGLE FORMS + APPS SCRIPT CONFIGURATION */
+function openEnrollmentForm() {
+    const url = window.FUTURETRACK_CONFIG?.enrollmentFormUrl || "";
+    if (!url || url.includes("PASTE_")) {
+        alert("The school enrollment Google Form link has not been added yet.");
+        return;
+    }
+    window.open(url, "_blank", "noopener,noreferrer");
+}
+
+function setTrackingMessage(message, isError = false) {
+    const el = document.getElementById("trackingMessage");
+    el.textContent = message;
+    el.classList.toggle("tracking-error", isError);
+}
+
+
+function showEnrollmentStatus(data) {
+    const button = document.getElementById("trackButton");
+    button.disabled = false;
+    button.textContent = "Track Enrollment";
+
+    if (!data || !data.found) {
+        document.getElementById("trackingResult").hidden = true;
+        document.getElementById("progressPercent").textContent = "--%";
+        setTrackingMessage("Reference code not found. Check the code and try again, or contact the school.", true);
+        return;
+    }
+
+    const stages = ["Submitted", "Under Verification", "Processing", "Enrolled"];
+    const status = String(data.status || "").trim();
+    const index = stages.indexOf(status);
+
+    if (index < 0) {
+        document.getElementById("trackingResult").hidden = true;
+        document.getElementById("progressPercent").textContent = "--%";
+        setTrackingMessage("Your record was found, but its status needs to be checked by the registrar.", true);
+        return;
+    }
+
+    const percent = [25, 50, 75, 100][index];
+
+    document.getElementById("progressPercent").textContent = percent + "%";
+    document.getElementById("progressFill").style.width = percent + "%";
+    document.getElementById("currentStatus").textContent = "Current Status: " + status;
+
+    document.querySelectorAll("#progressSteps span").forEach((step, i) => {
+        step.classList.toggle("completed", i < index);
+        step.classList.toggle("active", i === index);
+    });
+
+    // Display Registrar's Note.
+    const trackingResult = document.getElementById("trackingResult");
+    let noteBox = document.getElementById("registrarNoteBox");
+
+    if (!noteBox) {
+        noteBox = document.createElement("div");
+        noteBox.id = "registrarNoteBox";
+        noteBox.className = "registrar-note";
+        trackingResult.appendChild(noteBox);
+    }
+
+    const note = String(data.registrarNote || "").trim();
+
+    if (note) {
+        noteBox.innerHTML = "<strong>Registrar's Note</strong><p></p>";
+        noteBox.querySelector("p").textContent = note;
+        noteBox.hidden = false;
+    } else {
+        noteBox.hidden = true;
+    }
+
+    trackingResult.hidden = false;
+
+    setTrackingMessage("Enrollment record found. This tracker displays your enrollment status and any message from the registrar.");
+}
+
+function trackEnrollment(referenceCode) {
+    const endpoint = window.FUTURETRACK_CONFIG?.appsScriptUrl || "";
+    if (!endpoint || endpoint.includes("PASTE_")) {
+        setTrackingMessage("The progress tracker has not been connected yet. The website administrator must add the Google Apps Script web app URL.", true);
+        return;
+    }
+    const button = document.getElementById("trackButton");
+    button.disabled = true;
+    button.textContent = "Checking...";
+    setTrackingMessage("Checking your enrollment record...");
+
+    // JSONP is used because Apps Script ContentService responses may not allow browser CORS fetches.
+    const callbackName = "futureTrackCallback";
+    const previous = document.getElementById("futureTrackJsonp");
+    if (previous) previous.remove();
+    window[callbackName] = function (data) {
+        showEnrollmentStatus(data);
+        const script = document.getElementById("futureTrackJsonp");
+        if (script) script.remove();
+        delete window[callbackName];
+    };
+    const script = document.createElement("script");
+    script.id = "futureTrackJsonp";
+    script.src = endpoint + (endpoint.includes("?") ? "&" : "?") +
+        "code=" + encodeURIComponent(referenceCode) + "&callback=" + callbackName +
+        "&ts=" + Date.now();
+    script.onerror = function () {
+        button.disabled = false;
+        button.textContent = "Track Enrollment";
+        setTrackingMessage("Unable to connect to the tracking service. Please try again later.", true);
+        script.remove();
+        delete window[callbackName];
+    };
+    document.head.appendChild(script);
+}
+
+const trackingForm = document.getElementById("trackingForm");
+if (trackingForm) {
+    trackingForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const reference = document.getElementById("referenceInput").value.trim();
+        if (!reference) return;
+        trackEnrollment(reference);
+    });
+}
+
+function openCareerGuidance() {
+    const career = document.getElementById("careerGuidance");
+    document.body.classList.add("career-open");
+    career.classList.add("visible");
+}
+
+function closeCareerGuidance() {
+    const career = document.getElementById("careerGuidance");
+    career.classList.remove("visible");
+    document.body.classList.remove("career-open");
+}
+
+const careerData = {
+    it: {
+        title: "Information Technology",
+        description: "Technology professionals create, manage, and improve the digital tools people use every day. If you enjoy computers, problem-solving, or discovering how technology works, explore these careers.",
+        careers: [
+            ["Computer Hardware Engineer","Designs, develops, and improves computer components such as processors, circuit boards, and devices.","Interest in computers, electronics, and building things."],
+            ["Cybersecurity Analyst","Helps protect computer systems, networks, and information from digital threats.","Interest in technology, security, and solving problems."],
+            ["Data Analyst","Studies information and uses data to help people and organizations make better decisions.","Interest in mathematics, patterns, and analyzing information."],
+            ["Game Developer","Creates video games by working with programming, game mechanics, and interactive designs.","Interest in gaming, creativity, and programming."],
+            ["IT Support Specialist","Helps people solve computer, software, and technology-related problems.","Interest in computers, communication, and troubleshooting."],
+            ["Software Developer","Creates computer programs and applications that help people perform different tasks.","Interest in logical thinking, problem-solving, and technology."],
+            ["Web Developer","Builds and maintains websites and web applications.","Interest in website design, computers, and coding."]
+        ]
+    },
+
+    health: {
+        title: "Health and Medicine",
+        description: "Health professionals help people maintain their health, prevent illnesses, and receive medical care. If you enjoy science and helping others, these careers may interest you.",
+        careers: [
+            ["Dentist","Examines teeth and gums and helps people maintain good oral health.","Interest in science, healthcare, and helping people."],
+            ["Medical Laboratory Scientist","Examines blood, tissues, and other samples to help identify diseases and medical conditions.","Interest in biology, chemistry, and laboratory work."],
+            ["Nurse","Provides patient care, monitors health conditions, and assists doctors and other healthcare professionals.","Interest in caring for people, science, and communication."],
+            ["Pharmacist","Prepares and provides medicines while helping patients understand their proper use.","Interest in chemistry, medicine, and helping people."],
+            ["Physician","Diagnoses illnesses, provides medical treatment, and helps patients manage their health.","Interest in biology, science, and patient care."],
+            ["Physical Therapist","Helps people improve movement, strength, and physical abilities after injuries or illnesses.","Interest in health, movement, and helping others."],
+            ["Veterinarian","Provides medical care and treatment to animals.","Interest in animals, biology, and healthcare."]
+        ]
+    },
+
+    engineering: {
+        title: "Engineering",
+        description: "Engineers use mathematics, science, and creativity to design solutions to real-world problems. If you enjoy building, inventing, or understanding how things work, explore these professions.",
+        careers: [
+            ["Aerospace Engineer","Designs and develops aircraft, spacecraft, and related technologies.","Interest in science, mathematics, and aviation."],
+            ["Civil Engineer","Plans and helps build structures such as roads, bridges, buildings, and other infrastructure.","Interest in construction, mathematics, and design."],
+            ["Electrical Engineer","Designs and develops electrical systems and equipment.","Interest in electricity, electronics, and science."],
+            ["Environmental Engineer","Develops solutions to environmental problems involving water, waste, and pollution.","Interest in nature, science, and protecting the environment."],
+            ["Mechanical Engineer","Designs and improves machines, engines, and mechanical systems.","Interest in machines, mathematics, and problem-solving."],
+            ["Robotics Engineer","Designs and develops robots and automated machines that perform different tasks.","Interest in technology, programming, and building things."]
+        ]
+    },
+
+    business: {
+        title: "Business",
+        description: "Business professionals help organizations operate, manage money, promote products, and develop ideas. If you enjoy planning, organizing, communicating, or creating business ideas, these careers may interest you.",
+        careers: [
+            ["Accountant","Records, organizes, and examines financial information to help individuals and organizations manage money.","Interest in mathematics, organization, and finance."],
+            ["Business Owner / Entrepreneur","Starts and manages a business by developing products or services for customers.","Interest in creativity, leadership, and business ideas."],
+            ["Financial Analyst","Studies financial information to help businesses and individuals make financial decisions.","Interest in mathematics, money, and analysis."],
+            ["Human Resources Specialist","Helps organizations recruit employees, support workers, and manage workplace concerns.","Interest in communication, teamwork, and organization."],
+            ["Marketing Specialist","Promotes products and services and helps businesses understand their customers.","Interest in creativity, communication, and advertising."],
+            ["Project Manager","Organizes people, schedules, and resources to help complete projects successfully.","Interest in leadership, planning, and teamwork."]
+        ]
+    },
+
+    arts: {
+        title: "Arts and Design",
+        description: "Creative professionals use imagination and artistic skills to communicate ideas and create visual experiences. If you enjoy drawing, designing, photography, or creating things, explore these careers.",
+        careers: [
+            ["Animator","Creates moving images and characters for films, television, games, and digital media.","Interest in drawing, storytelling, and animation."],
+            ["Fashion Designer","Creates clothing, accessories, and fashion collections.","Interest in clothing, creativity, and design."],
+            ["Graphic Designer","Creates visual materials such as posters, logos, advertisements, and digital graphics.","Interest in art, colors, and visual communication."],
+            ["Illustrator","Creates drawings and artwork for books, magazines, advertisements, and other media.","Interest in drawing, storytelling, and art."],
+            ["Interior Designer","Plans and designs indoor spaces to make them functional and visually appealing.","Interest in creativity, spaces, and organization."],
+            ["Photographer","Captures photographs to communicate stories, events, products, and experiences.","Interest in cameras, visual storytelling, and creativity."],
+            ["UI/UX Designer","Designs digital interfaces and improves how people interact with websites and applications.","Interest in design, technology, and understanding people's needs."]
+        ]
+    },
+
+    education: {
+        title: "Education",
+        description: "Education professionals help people learn new knowledge and develop important skills. If you enjoy explaining ideas, sharing knowledge, and helping others learn, these careers may interest you.",
+        careers: [
+            ["Early Childhood Teacher","Helps young children develop basic knowledge, communication, and social skills.","Interest in children, teaching, and creativity."],
+            ["Elementary School Teacher","Teaches children basic subjects and helps build their academic foundations.","Interest in teaching, communication, and learning."],
+            ["Guidance Counselor","Supports students with their academic decisions, personal development, and future planning.","Interest in listening, communication, and helping students."],
+            ["Librarian","Organizes learning resources and helps people find books and useful information.","Interest in reading, organization, and learning."],
+            ["Secondary School Teacher","Teaches specific subjects to junior or senior high school students.","Interest in a school subject and helping students learn."],
+            ["Special Education Teacher","Supports students with different learning needs through appropriate teaching methods.","Interest in teaching, patience, and supporting others."],
+            ["University Professor","Teaches specialized subjects and may conduct research at colleges and universities.","Interest in advanced learning, research, and teaching."]
+        ]
+    }
+};
+
+function showCareerList(category) {
+    const data = careerData[category];
+    if (!data) return;
+
+    document.querySelector(".career-grid").classList.add("hidden");
+
+    const listView = document.getElementById("careerListView");
+
+    document.getElementById("careerCategoryTitle").textContent = data.title;
+    document.getElementById("careerCategoryDescription").textContent = data.description;
+
+    const careerItems = document.getElementById("careerItems");
+
+    careerItems.innerHTML = data.careers
+        .sort((a, b) => a[0].localeCompare(b[0]))
+        .map(career => `
+            <div class="career-item">
+                <h3>${career[0]}</h3>
+                <p>${career[1]}</p>
+                <small><strong>Interests:</strong> ${career[2]}</small>
+            </div>
+        `).join("");
+
+    listView.classList.add("active");
+}
+
+function backToCategories() {
+    document.getElementById("careerListView").classList.remove("active");
+    document.querySelector(".career-grid").classList.remove("hidden");
+}
+    
+</script>
+
+</body>
+</html>
